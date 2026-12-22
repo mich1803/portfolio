@@ -3,6 +3,8 @@ interface PublicationCitationData {
     author?: string;
     date?: string;
     journal?: string;
+    doi?: string;
+    pages?: string;
     external_url?: string;
     type?: string | false;
 }
@@ -32,10 +34,11 @@ export function createPublicationBibtex(data: PublicationCitationData): string {
     const publicationType = typeof data.type === "string" ? data.type.toLowerCase() : "";
     const entryType = publicationType.includes("journal")
         ? "article"
-        : publicationType.includes("conference")
+        : publicationType.includes("conference") && !publicationType.includes("poster")
           ? "inproceedings"
           : "misc";
-    const venueField = entryType === "article" ? "journal" : "booktitle";
+    const venueField = entryType === "article" ? "journal"
+        : entryType === "inproceedings" ? "booktitle" : "howpublished";
     const authors = data.author
         ?.split(",")
         .map((author) => author.trim())
@@ -47,6 +50,8 @@ export function createPublicationBibtex(data: PublicationCitationData): string {
         ["title", data.title],
         data.journal && [venueField, data.journal],
         year && ["year", year],
+        data.pages && ["pages", data.pages],
+        data.doi && ["doi", data.doi],
         data.external_url && ["url", data.external_url],
     ].filter(Boolean) as Array<[string, string]>;
 

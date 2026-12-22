@@ -3,8 +3,8 @@ title: "The KISS"
 date: "2026-05-26"
 author: "Michele Magrini"
 institution: "Sapienza Università di Roma"
-description: "Un sistema auto-organizzante ispirato a Klimt che utilizza automi cellulari neurali per far crescere, rifinire, preservare e trasformare un'opera d'arte a partire da una singola cellula vivente."
-featured_description: "Un automa cellulare neurale che fa crescere Il bacio di Klimt a partire da una singola cellula."
+description: "Un automa cellulare neurale che ricostruisce Il bacio di Klimt da una sola cellula e trasforma l’immagine con uno zoom sui volti."
+featured_description: "Il bacio di Klimt ricostruito da un automa cellulare neurale a partire da una sola cellula."
 tags:
   - "Automi cellulari neurali"
   - "Deep learning"
@@ -20,7 +20,7 @@ translation_of: "the-kiss"
 
 **The KISS**, acronimo di Klimt-Inspired Self-organizing System, è un progetto universitario sviluppato per il corso di **Deep Learning and Applied Artificial Intelligence**, tenuto dal **Prof. Emanuele Rodolà**, durante il primo anno della mia laurea magistrale in Matematica Applicata presso Sapienza Università di Roma.
 
-Il progetto si chiede se una regola locale appresa possa ricostruire e mantenere un'opera visivamente complessa. Invece di generare un'immagine in un singolo passaggio, un automa cellulare neurale aggiorna ripetutamente una griglia di cellule. Ogni cellula vede soltanto il proprio vicinato immediato, ma le dinamiche condivise producono un'immagine globale riconoscibile, ispirata a *Il bacio* di Gustav Klimt.
+La domanda di partenza era se una regola, appresa e applicata localmente, potesse ricostruire un’immagine complessa e mantenerla stabile. L’automa cellulare neurale aggiorna una griglia un passo alla volta. Ogni cellula ha accesso solo alle celle vicine, ma gli aggiornamenti ripetuti fanno emergere un’immagine riconoscibile ispirata a *Il bacio* di Gustav Klimt.
 
 ## Da una cellula a un'immagine
 
@@ -35,9 +35,9 @@ A ogni passaggio, ciascuna cellula:
 3. aggiunge la variazione di stato prevista soltanto quando viene selezionata da una maschera di aggiornamento stocastica;
 4. rimane attiva soltanto quando è supportata dalla maschera di vita basata sul canale alfa.
 
-Il fire rate predefinito è `0.5`, quindi a ogni iterazione si aggiorna soltanto un sottoinsieme casuale delle cellule. Questo comportamento asincrono rende le dinamiche apprese meno dipendenti da una griglia perfettamente sincronizzata.
+La probabilità di aggiornamento di una cellula (*fire rate*) è `0.5` per impostazione predefinita. A ogni iterazione si aggiorna quindi un sottoinsieme casuale delle cellule, senza che debbano agire tutte allo stesso tempo.
 
-## La pipeline in tre fasi
+## Le tre fasi del modello
 
 Il sistema finale separa crescita, rifinitura e trasformazione in tre modelli specializzati:
 

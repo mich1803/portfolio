@@ -25,8 +25,18 @@ education:
     period: "2017 - 2022 | Nettuno, Italy"
     description: "Specialized in computer science, software development, networking, and database systems."
 activities:
+  - title: "AGU26"
+    description: "Two poster contributions at the AGU Annual Meeting, San Francisco, 7–11 December 2026."
+    links:
+      - collection: "publications"
+        id: "scholar-an-explainability-framework-for-using-spectrograms-with-spatial-attention-and-shap-to-monitor-fault--2026"
+      - collection: "publications"
+        id: "scholar-explainable-ai-for-understanding-seismic-signatures-of-fault-zone-evolution-during-the-seismic-cycle-2026"
   - title: "ML4SEG 2026"
-    description: "Workshop on Machine Learning for Solid Earth Geosciences, Sicily, Italy"
+    description: "Oral presentation at the Workshop on Machine Learning for Solid Earth Geosciences, Baia Samuele, Sicily, 14–19 June 2026."
+    links:
+      - collection: "publications"
+        id: "ml4seg-2026-station-wise-cnn-shap"
   - title: "EGU26"
     description: "European Geosciences Union General Assembly, Vienna, Austria"
     links:

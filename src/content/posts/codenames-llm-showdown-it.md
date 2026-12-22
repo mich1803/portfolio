@@ -1,9 +1,9 @@
 ---
-title: "Codenames LLM Showdown: un viaggio agli inizi del prompt engineering e dell'intelligenza artificiale agentica"
+title: "Sfida a Codenames tra LLM: dai primi esperimenti di prompt engineering agli agenti AI"
 date: "2026-07-18"
 author: "Michele Magrini"
-description: "Uno sguardo a Codenames-LLM, uno dei primi esperimenti multi-agente su prompt engineering, collaborazione strategica tra modelli linguistici e valutazione dei modelli."
-featured_description: "Agenti basati su LLM giocano a Codenames attraverso prompt, ruoli e collaborazione strategica."
+description: "Con Codenames-LLM abbiamo messo alla prova modelli linguistici alle prese con indizi, ipotesi e decisioni di squadra."
+featured_description: "Come giocano a Codenames i modelli linguistici quando devono fare squadra?"
 tags:
   - "Modelli linguistici di grandi dimensioni"
   - "Prompt engineering"
@@ -16,9 +16,9 @@ translation_status: "ai"
 translation_of: "codenames-llm-showdown"
 ---
 
-Per il primo articolo del mio blog volevo fare un passo indietro nel tempo e riprendere il mio primo progetto collaborativo sull'intelligenza artificiale: **Codenames-LLM**, sviluppato insieme a Francesco Marrocco nell'ambito del Percorso d'Eccellenza della nostra laurea triennale in Scienze Matematiche per l'Intelligenza Artificiale.
+Per inaugurare il blog torno al mio primo progetto di intelligenza artificiale fatto in squadra. Si chiama **Codenames-LLM** e l’ho sviluppato con Francesco Marrocco durante il Percorso d’Eccellenza della laurea triennale in Scienze Matematiche per l’Intelligenza Artificiale.
 
-Il progetto nacque da un obiettivo semplice ma ambizioso: costruire un agente di intelligenza artificiale capace di giocare al gioco da tavolo *Codenames* usando quella che, all'epoca, era la più importante novità nel campo, cioè i **Large Language Model**.
+Volevamo costruire un agente capace di giocare a *Codenames* usando quelli che allora erano la novità del momento, i **modelli linguistici di grandi dimensioni (LLM)**.
 
 Siamo stati affiancati da Antonio Norelli, ricercatore ed ex studente di Fisica e Informatica presso Sapienza Università di Roma. In quel periodo lavorava all'Università di Oxford sull'impiego del machine learning per contribuire a decifrare la comunicazione delle balene.
 
@@ -103,7 +103,7 @@ Può inoltre offrire il punto di partenza per un nuovo esperimento. Potremmo rip
 
 ## Come funziona il framework?
 
-Il repository è organizzato intorno a un unico modulo Python, `codenamesLLM.py`, mentre i notebook forniscono punti di accesso interattivi, per Colab e per esperimenti su larga scala.
+Il modulo Python `codenamesLLM.py` contiene il motore di gioco. I notebook permettono di giocare in locale o su Colab e di eseguire serie di partite per gli esperimenti.
 
 All'inizio di una partita, `generate_board()` scarica una lista di parole inglesi o italiane, estrae 25 parole uniche e assegna otto carte alla squadra rossa, sette alla blu, una all'assassino e le altre al gruppo neutrale. Dallo stesso stato vengono poi create due rappresentazioni: il prompt dello Spymaster include il colore nascosto di ogni parola, mentre gli Operative ricevono soltanto le parole rimanenti. Un dizionario parallelo di immagini genera la griglia coperta o la vista dello Spymaster con i colori rivelati.
 
@@ -127,7 +127,7 @@ Questa separazione ha reso lo stesso motore utile come gioco interattivo, genera
 
 La relazione descrive quattro esperimenti collegati: modifica del numero di Operative collaborativi, combinazione di modelli differenti nella stessa squadra, verifica di prompt con ragionamento esplicito e svolgimento di un torneo tra modelli. Si trattava di esperimenti esclusivamente in inferenza, senza fine-tuning. Una partita tipica durava circa sei minuti e tutti gli agenti confrontati usavano la stessa struttura dei ruoli.
 
-### Quanti agenti collaborativi?
+### Quanti agenti conviene mettere in squadra?
 
 Squadre basate su GPT-4o-mini, composte da uno a cinque Operative, hanno giocato 80 partite per ogni configurazione. Il risultato migliore è stato ottenuto con tre agenti:
 
@@ -141,7 +141,7 @@ Squadre basate su GPT-4o-mini, composte da uno a cinque Operative, hanno giocato
 
 Il risultato non seguiva la regola “più agenti significa ragionamento migliore”. Passare da uno a tre aiutava, ma con quattro e cinque emergevano rendimenti decrescenti. Le trascrizioni mostrano il motivo: agenti aggiuntivi proponevano più interpretazioni, ma creavano anche classifiche contrastanti, discussioni più lunghe e situazioni in cui un'associazione debole riceveva sostegno soltanto perché più copie dello stesso modello la ripetevano.
 
-### Le squadre miste di Operative erano utili?
+### I modelli diversi giocavano meglio in squadra?
 
 Una squadra mista di tre agenti composta da Grok-beta, Claude 3.5 Sonnet e GPT-4o, con Grok-beta nel ruolo di Spymaster, è stata confrontata con squadre omogenee da tre agenti. Ha vinto il 43,75% delle partite contro Claude, il 43,75% contro GPT-4o e il 50% contro Grok-beta. La sola diversità non migliorava quindi le prestazioni: gli agenti erano differenti, ma condividevano lo stesso compito e non riuscivano a combinare con affidabilità i propri punti di forza.
 
@@ -193,7 +193,7 @@ La squadra rossa usava Claude 3.5 Haiku sia come Spymaster sia per i tre Operati
 
 <div data-shared-transcript="codenames-claude" data-summary="Apri la partita completa"></div>
 
-#### Considerazioni rapide
+#### Cosa è successo
 
 La partita è quasi un piccolo catalogo delle modalità di fallimento dei sistemi multi-agente. Gli agenti erano eccellenti quando il legame semantico era diretto: `BODY` portava a CHEST e KID, `GEOMETRY` a CIRCLE, CENTER e RAY, `MUSIC` a FLUTE e `NEEDLE` a PIN. I problemi iniziavano una volta esaurite le risposte ovvie, mentre il framework si aspettava ancora un'altra scelta.
 
@@ -203,7 +203,7 @@ La squadra rossa si è avvicinata ancora di più al disastro. Con `BODY`, un age
 
 Sonnet ha vinto perché l'ultimo indizio è diventato prudente quando rimaneva una sola carta. `NEEDLE 1` ha eliminato la necessità di negoziare e prodotto una scelta unanime e corretta di PIN. La lezione generale è che la collaborazione aiutava soprattutto quando gli agenti portavano prove realmente diverse e fondate. Quando si limitavano a ripetersi, la discussione poteva amplificare una prima associazione sbagliata.
 
-### **Umano contro GPT-4o Mini: lo Spymaster che indicò direttamente l'assassino**
+### Una persona contro GPT-4o Mini: l’indizio che porta all’assassino
 
 ![La griglia completa della partita di Codenames tra un umano e GPT-4o Mini, con le carte rosse, blu, neutrali e l'assassino rivelati.](./codenames-human-vs-gpt4o-mini.png)
 
@@ -213,7 +213,7 @@ L'umano controllava lo Spymaster rosso e le risposte della squadra. GPT-4o Mini 
 
 <div data-shared-transcript="codenames-human" data-summary="Apri la partita completa"></div>
 
-#### Considerazioni rapide
+#### Cosa è successo
 
 Questa sconfitta è iniziata prima del voto degli Operative. Lo Spymaster blu aveva identificato esplicitamente BANK come assassino e aveva scritto di dover essere “particolarmente prudente”. Ha comunque scelto `TREASURE 3`, un indizio con una fortissima associazione nel linguaggio comune sia con CHEST sia con BANK. I suoi obiettivi dichiarati dopo CHEST, cioè CRASH e PIE, erano molto più deboli dell'alternativa vietata che aveva già notato.
 

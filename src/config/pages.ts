@@ -13,7 +13,7 @@ export const PAGES: PagesConfig = {
     },
     publications: {
         title: "Publications",
-        subtitle: "A collection of research papers and scientific articles.",
+        subtitle: "Research papers, posters, and talks from scientific conferences.",
         isActive: true,
     },
     projects: {

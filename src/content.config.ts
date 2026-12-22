@@ -9,6 +9,8 @@ const publications = defineCollection({
         author: z.string().optional(),
         date: z.string().optional(),
         journal: z.string().optional(),
+        doi: z.string().optional(),
+        pages: z.string().optional(),
         external_url: z.string().optional(),
         video_embed_url: z.string().url().optional(),
         image: z.string().optional(),

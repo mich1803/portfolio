@@ -27,3 +27,10 @@ export function isPublicationVisible(entry: any): boolean {
     if (getOverride(entry)?.visible === false) return false;
     return getPublicationType(entry) !== false;
 }
+
+export function isConferenceContribution(entry: any): boolean {
+    const type = getPublicationType(entry);
+    return typeof type === "string"
+        && /^conference\b/i.test(type)
+        && !/\b(?:paper|proceedings)\b/i.test(type);
+}

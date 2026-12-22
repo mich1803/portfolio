@@ -2,8 +2,8 @@
 title: "Visualizzatore gravitazionale a due soli"
 date: "2025-08-12"
 author: "Michele Magrini"
-description: "Un renderer interattivo dei bacini di attrazione che lancia una particella di prova da ogni pixel dell'immagine e colora il risultato in base a quale dei due soli fissi la cattura."
-featured_description: "Un visualizzatore di bacini gravitazionali che trasforma simulazioni orbitali in sfondi generativi."
+description: "Una simulazione interattiva che colora ogni pixel in base a quale dei due soli cattura la particella partita da quel punto."
+featured_description: "Una simulazione gravitazionale con due soli per creare sfondi personalizzati."
 tags:
   - "Fisica computazionale"
   - "Sistemi dinamici"
@@ -17,9 +17,9 @@ translation_status: "ai"
 translation_of: "two-suns-gravity-visualizer"
 ---
 
-**Two Suns Gravity Visualizer** trasforma un semplice esperimento gravitazionale in arte generativa. Due soli sono fissi su un piano. Da ogni pixel di un'immagine viene rilasciata da ferma una particella di prova, ogni traiettoria viene integrata in avanti e il pixel assume il colore del sole che alla fine cattura la particella.
+**Two Suns Gravity Visualizer** trasforma una simulazione gravitazionale in un’immagine. Su un piano ci sono due soli fissi. Da ogni pixel parte una particella inizialmente ferma. Il programma ne calcola la traiettoria e assegna al pixel il colore del sole che la cattura.
 
-Il risultato è una **mappa dei bacini di attrazione**: un'immagine globale composta da centinaia di migliaia di problemi ai valori iniziali indipendenti. Le regioni uniformi indicano condizioni iniziali vicine con lo stesso esito, mentre i bordi intricati mostrano zone in cui un piccolo spostamento può cambiare il sole vincitore. Spostando i soli, modificando le proporzioni della tela e scegliendo una palette di colori, l'applicazione nel browser può generare immagini ad alta risoluzione adatte come sfondi.
+Il risultato è una **mappa dei bacini di attrazione**. Nelle zone di colore uniforme le particelle partite da punti vicini finiscono nello stesso sole. Lungo i bordi più intricati basta spostare di poco il punto di partenza per cambiare l’esito. Nel browser puoi spostare i soli, scegliere i colori e impostare le dimensioni dell’immagine per esportarla come sfondo.
 
 ## Il modello fisico
 

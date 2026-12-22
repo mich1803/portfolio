@@ -3,8 +3,8 @@ title: "PlayMAKER: Bringing Tech to Every Team, Every Level, Every Sport."
 date: "2026-10-27"
 author: "Michele Magrini"
 institution: "PlayMAKER"
-description: "Un ecosistema open source di strumenti personalizzabili per il web, il video e i dati, pensato per aiutare le organizzazioni sportive a creare contenuti, gestire i flussi media e raccontare la propria storia a ogni livello."
-featured_description: "Strumenti open source per la creazione di contenuti sportivi, la pubblicazione digitale e i flussi media."
+description: "Strumenti open source che aiutano le società sportive a gestire il sito del club, organizzare i filmati delle partite e creare contenuti."
+featured_description: "Strumenti open source per i siti delle squadre, i dati di gara e il montaggio video."
 tags:
   - "Tecnologia sportiva"
   - "Open source"
@@ -17,21 +17,21 @@ translation_status: "ai"
 translation_of: "playmaker"
 ---
 
-**PlayMAKER** è un ecosistema open source progettato per portare strumenti digitali concreti alle organizzazioni sportive di ogni dimensione, livello competitivo e disciplina. Supporta il lavoro che costruisce la presenza pubblica di una squadra: pubblicare informazioni sul club, organizzare i flussi media, comprendere i filmati delle partite e trasformare i momenti sportivi in contenuti.
+**PlayMAKER** è un insieme di strumenti open source per le società sportive di ogni dimensione, livello e disciplina. Serve a pubblicare notizie sul club, organizzare i materiali per la comunicazione, analizzare i filmati delle partite e trasformarli in contenuti da condividere.
 
-Il progetto nasce da un'idea semplice: la tecnologia utile non dovrebbe essere riservata alle organizzazioni professionistiche con grandi budget o reparti media dedicati. Anche una società di base, una squadra in crescita o un volontario che si occupa della comunicazione dopo l'allenamento dovrebbe poter utilizzare strumenti adattabili, mantenendo il controllo sui propri contenuti e sulla propria identità.
+L’idea è dare anche alle società dilettantistiche e ai volontari che curano la comunicazione dopo l’allenamento strumenti che possano adattare alle proprie esigenze. Ogni squadra può gestire i propri contenuti e mantenere la propria identità, anche senza un grande budget o un ufficio comunicazione.
 
 ## Un ecosistema, tre strumenti
 
 PlayMAKER è organizzato intorno a tre prodotti complementari, ciascuno con il proprio percorso di sviluppo:
 
-- **WebMAKER** è un sito personalizzabile con un flusso di pubblicazione per storie, calendario, risultati, statistiche e contenuti social del club. Un progetto pilota è attualmente in fase di beta testing.
-- **TagMAKER** è in sviluppo come flusso leggero per annotare i video delle partite con punteggi, timestamp, profili specifici per ogni sport e dati riutilizzabili sugli eventi.
-- **VideoMAKER** è pianificato come flusso di montaggio offline-first per creare highlights, grafiche sovrapposte e clip orizzontali o verticali a partire dai filmati integrali delle partite.
+- **WebMAKER** permette di creare il sito del club e pubblicare notizie, calendario, risultati, statistiche e contenuti per i social. È in corso un progetto pilota in beta.
+- **TagMAKER** è in sviluppo. Servirà ad annotare i filmati con punteggi, riferimenti temporali e dati sugli eventi di gioco, usando profili specifici per ogni sport.
+- **VideoMAKER** è previsto come strumento di montaggio che funziona anche offline. Servirà a ricavare highlights e clip orizzontali o verticali dalle partite integrali e ad aggiungere grafiche in sovrimpressione.
 
-Gli strumenti sono pensati per essere utili anche separatamente. Formati condivisi e importazioni sono previsti con la maturazione dell'ecosistema, mentre il sito pubblico distingue chiaramente le funzionalità disponibili da quelle ancora nella roadmap.
+Ogni strumento si può usare separatamente. Con lo sviluppo del progetto sono previsti formati comuni e funzioni di importazione. Il sito indica cosa è già disponibile e cosa è ancora in programma.
 
-## Aperto e adattabile per scelta
+## Personalizzazione e controllo dei contenuti
 
 L'ecosistema è costruito intorno a personalizzazione, modularità e controllo locale. Le squadre possono iniziare dallo strumento di cui hanno bisogno, adattare presentazione e flussi di lavoro al proprio sport ed espandersi in seguito, senza essere vincolate a un abbonamento o a un servizio di intelligenza artificiale obbligatorio.
 

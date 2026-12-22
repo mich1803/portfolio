@@ -1,7 +1,7 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
 import { SITE, PAGES } from "../config";
-import { isPublicationVisible } from "../utils/publications";
+import { isConferenceContribution, isPublicationVisible } from "../utils/publications";
 import { withBase } from "../utils/paths";
 
 export async function GET(context: any) {
@@ -12,7 +12,7 @@ export async function GET(context: any) {
         .filter((publication: any) => !publication.data.translation_of)
         .filter(isPublicationVisible)
         .map((pub: any) => ({
-            title: `[Publication] ${pub.data.title}`,
+            title: `[${isConferenceContribution(pub) ? "Conference contribution" : "Publication"}] ${pub.data.title}`,
             pubDate: pub.data.date,
             description: pub.data.description || `Published in ${pub.data.journal || 'Journal'}`,
             link: withBase(`/publications/${pub.id}/`),

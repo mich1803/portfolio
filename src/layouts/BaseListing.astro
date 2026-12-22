@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BaseItemCard from "../components/ui/BaseItemCard.astro";
 import { getListingItem } from "../utils/adapters";
-import { getPublicationType, isPublicationVisible } from "../utils/publications";
+import { getPublicationType, isConferenceContribution, isPublicationVisible } from "../utils/publications";
 import { withBase } from "../utils/paths";
 import { getContentLanguage } from "../utils/language";
 import { UI_TRANSLATIONS } from "../config/i18n";
@@ -39,6 +39,11 @@ const sortedEntries = entries.sort((a: any, b: any) => {
     const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
     return dateB - dateA;
 });
+
+const groups = collection === "publications" ? [
+    { heading: "page.publications.papers" as const, entries: sortedEntries.filter((entry) => !isConferenceContribution(entry)) },
+    { heading: "page.publications.conferences" as const, entries: sortedEntries.filter(isConferenceContribution) },
+] : [{ heading: undefined, entries: sortedEntries }];
 ---
 
 <BaseLayout title={title} titleIt={titleIt} description={subtitle} descriptionIt={subtitleIt} sidebarVariant="listing">
@@ -51,8 +56,10 @@ const sortedEntries = entries.sort((a: any, b: any) => {
 
     <slot name="before-list" />
 
-    <section class="item-list">
-        {sortedEntries.map((entry: any) => {
+    {groups.map(({ heading, entries }) => (
+    <section class:list={["item-list", { "publication-list-group": heading }]} aria-labelledby={heading}>
+        {heading && <h2 id={heading} class="section-title" data-i18n={heading}>{UI_TRANSLATIONS[heading].en}</h2>}
+        {entries.map((entry: any) => {
             const item = getListingItem(entry, collection);
             const titleUrl = collection === "projects" ? entry.data.title_url : undefined;
             const variants = [entry, ...(translationsByOriginal.get(entry.id) || [])]
@@ -82,5 +89,6 @@ const sortedEntries = entries.sort((a: any, b: any) => {
             );
         })}
     </section>
+    ))}
 
 </BaseLayout>

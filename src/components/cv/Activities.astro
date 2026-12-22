@@ -1,6 +1,8 @@
 ---
 import { getCollection, getEntry } from "astro:content";
 import { withBase } from "../../utils/paths";
+import { isConferenceContribution } from "../../utils/publications";
+import { UI_TRANSLATIONS } from "../../config/i18n";
 
 interface Props {
     activities: Array<{
@@ -34,16 +36,15 @@ const resolvedActivities = await Promise.all(activities.map(async (activity, act
                 : original;
             const typeKey = link.collection === "posts"
                 ? "content.blogpost"
-                : link.collection === "projects" ? "content.project" : "content.publication";
+                : link.collection === "projects" ? "content.project"
+                : isConferenceContribution(original) ? "content.conferenceContribution" : "content.publication";
 
             return {
                 href: withBase(`/${link.collection}/${link.id}`),
                 title: localized?.data.title || original?.data.title || link.id,
                 description: localized?.data.description || original?.data.description,
                 typeKey,
-                typeLabel: language === "it"
-                    ? (link.collection === "posts" ? "Articolo" : link.collection === "projects" ? "Progetto" : "Pubblicazione")
-                    : (link.collection === "posts" ? "Blog post" : link.collection === "projects" ? "Project" : "Publication"),
+                typeLabel: UI_TRANSLATIONS[typeKey][language],
                 external: false,
                 previewId: `activity-preview-${language}-${activityIndex}-${linkIndex}`,
             };

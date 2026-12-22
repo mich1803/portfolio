@@ -72,19 +72,19 @@ const defaultLanguage = contentVariants.some((variant) => variant.language === "
 
         <div class="card-meta">
             {date && (
-                <span class="flex items-center gap-1">
+                <span class="card-meta-item">
                     <Icon name="Calendar" size={24} />
                     <time datetime={dateValue} data-localized-date>{date}</time>
                 </span>
             )}
             {authors && contentVariants.length === 0 && (
-                <span class="flex items-center gap-1">
+                <span class="card-meta-item">
                     <Icon name="User" size={24} />
                     <span>{authors}</span>
                 </span>
             )}
             {extraInput && contentVariants.length === 0 && (
-                <span class="flex items-center gap-1">
+                <span class="card-meta-item">
                     <Icon name="Institution" size={24} />
                     <span>{extraInput}</span>
                 </span>
@@ -95,7 +95,7 @@ const defaultLanguage = contentVariants.some((variant) => variant.language === "
             <div class="card-meta" data-language-variants data-has-it={String(hasItalianVariant)}>
                 {contentVariants.map((variant) => variant.authors && (
                     <span
-                        class="flex items-center gap-1"
+                        class="card-meta-item"
                         data-language-variant={variant.language}
                         data-language-original={String(variant.isOriginal)}
                         hidden={variant.language !== defaultLanguage}
@@ -111,7 +111,7 @@ const defaultLanguage = contentVariants.some((variant) => variant.language === "
             <div class="card-meta" data-language-variants data-has-it={String(hasItalianVariant)}>
                 {contentVariants.map((variant) => variant.extraInput && (
                     <span
-                        class="flex items-center gap-1"
+                        class="card-meta-item"
                         data-language-variant={variant.language}
                         data-language-original={String(variant.isOriginal)}
                         hidden={variant.language !== defaultLanguage}

@@ -55,6 +55,8 @@ export interface Publication extends BasePage {
   date: string;
   author?: string;
   journal?: string;
+  doi?: string;
+  pages?: string;
   external_url?: string;
   video_embed_url?: string;
   abstract?: string;
