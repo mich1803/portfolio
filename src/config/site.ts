@@ -1,7 +1,7 @@
 import type { SiteConfig, ThemeConfig, UmamiAnalyticsConfig, AnalyticsConfig } from "../types";
 
 export const SITE: SiteConfig = {
-    website: "https://mich1803.github.io/academic-portfolio",
+    website: "https://mich1803.github.io/portfolio",
     author: "Michele Magrini",
     desc: "M.Sc. student in Applied Mathematics for Artificial Intelligence and student researcher in explainable machine learning for scientific applications.",
     title: "Michele Magrini",
@@ -9,6 +9,8 @@ export const SITE: SiteConfig = {
     favicon: "/favicon.svg",
     lang: "en",
 };
+
+export const XMB_PORTFOLIO_URL = "https://mich1803.github.io/XMB-portfolio/";
 
 export const THEME_CONFIG: ThemeConfig = {
     lightAndDark: true,

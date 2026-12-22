@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 const isGitHubPagesBuild = process.env.GITHUB_ACTIONS === 'true';
 const [repositoryOwner = 'mich1803', repositoryName = 'academic-portfolio'] =
-  (process.env.GITHUB_REPOSITORY || 'mich1803/academic-portfolio').split('/');
+  (process.env.GITHUB_REPOSITORY || 'mich1803/portfolio').split('/');
 const isUserOrOrganizationSite = repositoryName.toLowerCase() === `${repositoryOwner.toLowerCase()}.github.io`;
 const site = process.env.ASTRO_SITE || (
   isGitHubPagesBuild ? `https://${repositoryOwner}.github.io` : 'http://localhost:4321'

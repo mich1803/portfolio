@@ -1,5 +1,5 @@
 ---
-import { SITE, THEME_CONFIG } from "../../config";
+import { SITE, THEME_CONFIG, XMB_PORTFOLIO_URL } from "../../config";
 import Icon from "../ui/Icon.astro";
 import { withBase } from "../../utils/paths";
 
@@ -64,6 +64,18 @@ const showToggle = THEME_CONFIG.lightAndDark;
                 </button>
             )
         }
+        <a
+            href={XMB_PORTFOLIO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-icon"
+            aria-label="Open the XMB portfolio in a new tab"
+            title="Open the XMB portfolio in a new tab"
+            data-i18n-aria-label="footer.xmb"
+            data-i18n-title="footer.xmb"
+        >
+            <Icon name="Joystick" size={16} />
+        </a>
     </div>
 </footer>
 

@@ -80,6 +80,7 @@ export const UI_TRANSLATIONS = {
     "citation.failed": { en: "Copy failed", it: "Copia non riuscita" },
     "footer.rss": { en: "RSS Feed", it: "Feed RSS" },
     "footer.theme": { en: "Toggle Dark Mode", it: "Passa dal tema chiaro a quello scuro o viceversa" },
+    "footer.xmb": { en: "Open the XMB portfolio in a new tab", it: "Apri il portfolio XMB in una nuova scheda" },
     "github.overview": { en: "GitHub overview", it: "Panoramica GitHub" },
     "github.avatar": { en: "Michele Magrini on GitHub", it: "Michele Magrini su GitHub" },
     "github.profile": { en: "View profile", it: "Vedi profilo" },
